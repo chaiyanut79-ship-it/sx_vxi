@@ -1,0 +1,363 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+
+  background:
+    radial-gradient(circle at top,
+    #ff1493 0%,
+    #2b001f 20%,
+    #000000 45%,
+    #14000f 70%,
+    #000000 100%);
+
+  animation: bgGlow 7s ease infinite;
+}
+
+@keyframes bgGlow {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+  100% { filter: brightness(1); }
+}
+
+canvas {
+  display: block;
+}
+
+/* =========================
+   แมว
+========================= */
+
+.cat {
+  position: fixed;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -58%);
+
+  width: 220px;
+  height: 220px;
+
+  z-index: 90;
+}
+
+.face {
+  position: absolute;
+
+  width: 180px;
+  height: 170px;
+
+  background: #ffffff;
+
+  border-radius: 50%;
+
+  left: 50%;
+  top: 20px;
+
+  transform: translateX(-50%);
+
+  box-shadow:
+    0 0 20px rgba(255,255,255,0.5),
+    0 0 40px rgba(255,20,147,0.25);
+}
+
+/* หู */
+
+.ear {
+  position: absolute;
+
+  width: 60px;
+  height: 60px;
+
+  background: white;
+
+  top: -20px;
+
+  transform: rotate(45deg);
+
+  border-radius: 10px;
+}
+
+.ear.left {
+  left: 15px;
+}
+
+.ear.right {
+  right: 15px;
+}
+
+.ear::after {
+  content: "";
+
+  position: absolute;
+
+  width: 30px;
+  height: 30px;
+
+  background: #ff85c1;
+
+  top: 15px;
+  left: 15px;
+
+  border-radius: 8px;
+}
+
+/* ตา */
+
+.eye {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  background: black;
+
+  border-radius: 50%;
+
+  top: 75px;
+}
+
+.eye.left {
+  left: 50px;
+}
+
+.eye.right {
+  right: 50px;
+}
+
+/* แก้ม */
+
+.cheek {
+  position: absolute;
+
+  width: 22px;
+  height: 22px;
+
+  background: #ffb6d9;
+
+  border-radius: 50%;
+
+  top: 100px;
+
+  opacity: 0.8;
+}
+
+.cheek.left {
+  left: 28px;
+}
+
+.cheek.right {
+  right: 28px;
+}
+
+/* ปาก */
+
+.mouth {
+  position: absolute;
+
+  width: 30px;
+  height: 15px;
+
+  border-bottom: 3px solid #ff69b4;
+
+  border-radius: 0 0 20px 20px;
+
+  left: 50%;
+  top: 105px;
+
+  transform: translateX(-50%);
+}
+
+/* หนวด */
+
+.whisker {
+  position: absolute;
+
+  width: 45px;
+  height: 2px;
+
+  background: #555;
+}
+
+.w1 { top: 95px; left: -10px; transform: rotate(10deg); }
+.w2 { top: 110px; left: -12px; }
+
+.w3 { top: 95px; right: -10px; transform: rotate(-10deg); }
+.w4 { top: 110px; right: -12px; }
+
+/* =========================
+   เค้ก
+========================= */
+
+.cake {
+  position: fixed;
+
+  top: 58%;
+  left: 50%;
+
+  transform: translate(-50%, -50%) scale(0);
+
+  width: 150px;
+
+  cursor: pointer;
+
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  filter:
+    drop-shadow(0 0 15px #ff1493)
+    drop-shadow(0 0 30px #ff1493);
+}
+
+.cake.show {
+  animation: bounce 1s forwards;
+}
+
+/* ชั้นเค้ก */
+
+.layer {
+  border-radius: 10px 10px 5px 5px;
+  border: 2px solid rgba(255,255,255,0.7);
+}
+
+.layer1 {
+  width: 160px;
+  height: 45px;
+
+  background: #ff4da6;
+
+  box-shadow: 0 0 20px #ff1493;
+}
+
+.layer2 {
+  width: 120px;
+  height: 40px;
+
+  background: #ff85c1;
+
+  margin-bottom: -2px;
+
+  box-shadow: 0 0 15px #ff69b4;
+}
+
+.layer3 {
+  width: 80px;
+  height: 35px;
+
+  background: #ffd6ec;
+
+  margin-bottom: -2px;
+
+  box-shadow: 0 0 10px #ffffff;
+}
+
+/* เทียน */
+
+.candle {
+  width: 10px;
+  height: 25px;
+
+  background: #fff3a3;
+
+  border-radius: 5px;
+
+  margin-bottom: -2px;
+
+  position: relative;
+
+  box-shadow:
+    0 0 10px #ffd700,
+    0 0 20px #ffae00;
+}
+
+.candle::after {
+  content: '';
+
+  position: absolute;
+
+  top: -12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 12px;
+  height: 15px;
+
+  background: #ff9800;
+
+  border-radius: 50% 50% 20% 80%;
+
+  box-shadow:
+    0 0 15px #ff9800,
+    0 0 30px #ffd700;
+
+  animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.2);
+  }
+}
+
+/* ข้อความ */
+
+#instruction {
+  position: fixed;
+
+  top: 78%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #ffd6ec;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  text-shadow:
+    0 0 10px #ff1493,
+    0 0 25px #ff1493;
+
+  opacity: 0;
+
+  transition: opacity 1s ease;
+
+  z-index: 101;
+
+  pointer-events: none;
+}
+
+#instruction.show {
+  opacity: 1;
+}
+
+/* เด้ง */
+
+@keyframes bounce {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  60% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.cat {
+  opacity: 0;
+}
